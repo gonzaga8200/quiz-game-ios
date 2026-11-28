@@ -17,9 +17,13 @@ extension XCUIApplication {
     }
 }
 
+/// How long a UI test waits for something to happen. Generous on purpose: a wait ends as soon as
+/// its condition holds, so it costs nothing on a Mac, and the CI simulator is several times slower.
+let uiWait: TimeInterval = 15
+
 extension XCUIElement {
     @discardableResult
-    func waitToAppear(_ timeout: TimeInterval = 10, file: StaticString = #filePath, line: UInt = #line) -> XCUIElement {
+    func waitToAppear(_ timeout: TimeInterval = 2 * uiWait, file: StaticString = #filePath, line: UInt = #line) -> XCUIElement {
         XCTAssertTrue(waitForExistence(timeout: timeout), "\(self) did not appear", file: file, line: line)
         return self
     }
@@ -37,7 +41,7 @@ extension XCUIApplication {
             buttons.matching(NSPredicate(format: "label CONTAINS %@", label)).firstMatch.waitToAppear().tap()
             if index < 5 {
                 let changed = XCTNSPredicateExpectation(predicate: NSPredicate(format: "label != %@", previous), object: question)
-                XCTAssertEqual(XCTWaiter().wait(for: [changed], timeout: 5), .completed)
+                XCTAssertEqual(XCTWaiter().wait(for: [changed], timeout: uiWait), .completed)
             }
         }
         otherElements["report.screen"].waitToAppear()

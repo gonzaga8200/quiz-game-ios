@@ -25,13 +25,13 @@ final class ShellTests: XCTestCase {
         let reject = app.buttons["consent.reject"]
         XCTAssertEqual(accept.frame.size, reject.frame.size)
         reject.tap()
-        XCTAssertTrue(accept.waitForNonExistence(timeout: 5))
+        XCTAssertTrue(accept.waitForNonExistence(timeout: uiWait))
     }
 
     func testAcceptingConsentHidesTheCard() {
         let app = launchApp(consent: "unset")
         app.buttons["consent.accept"].waitToAppear().tap()
-        XCTAssertTrue(app.buttons["consent.reject"].waitForNonExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["consent.reject"].waitForNonExistence(timeout: uiWait))
     }
 
     func testPlayArcadeShowsTheGame() {
@@ -45,6 +45,6 @@ final class ShellTests: XCTestCase {
         app.buttons["home.playArcade"].waitToAppear().tap()
         app.buttons["Reintentar"].waitToAppear()
         app.buttons["Volver al menú"].tap()
-        XCTAssertTrue(app.buttons["home.playArcade"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["home.playArcade"].waitForExistence(timeout: uiWait))
     }
 }

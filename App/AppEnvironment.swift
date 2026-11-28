@@ -100,8 +100,9 @@ final class AppEnvironment {
         let remote: (any RemoteQuestionSource)? = switch options.bank {
         case "tiny": FakeQuestionSource(count: .success(tiny.count), fetch: .success(RemoteBank(questions: tiny, documentCount: tiny.count)))
         case "failing": FakeQuestionSource(count: .failure(.offline), fetch: .failure(.offline))
-        case "slow": FakeQuestionSource(count: .delayed(tiny.count, seconds: 3),
-                                        fetch: .delayed(RemoteBank(questions: tiny, documentCount: tiny.count), seconds: 3))
+        // Slow enough that a slow CI simulator still sees the loading state, under the timeout below.
+        case "slow": FakeQuestionSource(count: .delayed(tiny.count, seconds: 12),
+                                        fetch: .delayed(RemoteBank(questions: tiny, documentCount: tiny.count), seconds: 12))
         default: nil
         }
         let available = !options.noFirebase
@@ -117,7 +118,8 @@ final class AppEnvironment {
         }
         return AppEnvironment(
             questionBank: QuestionBank(remote: remote, cache: InMemoryQuestionCache(nil),
-                                       bundled: { failing ? [] : BundledQuestions.all }),
+                                       bundled: { failing ? [] : BundledQuestions.all },
+                                       timeout: options.bank == "slow" ? .seconds(30) : .seconds(6)),
             rankingStore: rankingStore,
             auth: auth,
             analytics: FakeAnalytics(),

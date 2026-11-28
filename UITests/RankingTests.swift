@@ -19,7 +19,7 @@ final class RankingTests: XCTestCase {
         app.buttons["120 s"].tap()
         let heading = app.staticTexts["ranking.heading"]
         expectation(for: NSPredicate(format: "label == '120 segundos, dificultad aleatoria'"), evaluatedWith: heading)
-        waitForExpectations(timeout: 5)
+        waitForExpectations(timeout: uiWait)
         app.otherElements["ranking.row.u4"].waitToAppear()
     }
 
@@ -48,7 +48,7 @@ final class RankingTests: XCTestCase {
         let app = openRanking("seeded")
         app.buttons["ranking.more.u2"].waitToAppear().tap()
         app.buttons["Ocultar jugador"].waitToAppear().tap()
-        XCTAssertTrue(app.otherElements["ranking.row.u2"].waitForNonExistence(timeout: 5))
+        XCTAssertTrue(app.otherElements["ranking.row.u2"].waitForNonExistence(timeout: uiWait))
         XCTAssertEqual(app.otherElements["ranking.row.u3"].label, "Puesto 2: Marta, 98 puntos")
     }
 

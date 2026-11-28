@@ -90,7 +90,7 @@ final class CompetitiveFlowTests: XCTestCase {
         app.buttons["home.signIn"].waitToAppear().tap()
         app.buttons["signIn.google"].waitToAppear().tap()
         let apple = app.buttons["signIn.apple"]
-        XCTAssertTrue(apple.waitForExistence(timeout: 2))
+        XCTAssertTrue(apple.waitForExistence(timeout: uiWait))
         XCTAssertFalse(apple.isEnabled, "Apple's button must be off while signing in with Google")
     }
 }
