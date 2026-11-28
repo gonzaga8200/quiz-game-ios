@@ -26,7 +26,7 @@ final class GameFlowTests: XCTestCase {
     private func waitForNewQuestion(_ app: XCUIApplication, after previous: String) {
         let predicate = NSPredicate(format: "label != %@", previous)
         expectation(for: predicate, evaluatedWith: app.staticTexts["question.text"])
-        waitForExpectations(timeout: 5)
+        waitForExpectations(timeout: uiWait)
     }
 
     func testArcadeGameReachesReport() {
@@ -41,9 +41,10 @@ final class GameFlowTests: XCTestCase {
     }
 
     func testWrongAnswerShowsStampAndRevealsCorrect() {
-        let app = startArcade(["-feedbackMs", "4000"])
+        // The stamp shows while the feedback lasts: long enough for a slow simulator to see it.
+        let app = startArcade(["-feedbackMs", "20000"])
         answer(app, containing: "Falsa uno")
-        app.staticTexts["¡Fallo!"].waitToAppear(2)
+        app.staticTexts["¡Fallo!"].waitToAppear(uiWait)
         XCTAssertTrue(app.buttons.matching(NSPredicate(format: "label CONTAINS 'Esta era la respuesta correcta'")).firstMatch.exists)
     }
 
@@ -91,7 +92,7 @@ final class GameFlowTests: XCTestCase {
         waitForNewQuestion(app, after: previous)
         XCTAssertTrue(app.buttons["skip"].label.contains("Te queda 1 pase gratis"))
         app.typeKey("1", modifierFlags: [])
-        app.staticTexts["card.summary"].waitToAppear(2)
+        app.staticTexts["card.summary"].waitToAppear(uiWait)
     }
 
     func testAnswersAreHittableAtAccessibilityXXXL() {

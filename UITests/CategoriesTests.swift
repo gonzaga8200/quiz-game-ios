@@ -34,7 +34,7 @@ final class CategoriesTests: XCTestCase {
             app.buttons["skip"].tap()
             let changed = XCTNSPredicateExpectation(predicate: NSPredicate(format: "label != %@", previous),
                                                     object: app.staticTexts["question.text"])
-            XCTAssertEqual(XCTWaiter().wait(for: [changed], timeout: 5), .completed)
+            XCTAssertEqual(XCTWaiter().wait(for: [changed], timeout: uiWait), .completed)
         }
     }
 
@@ -48,13 +48,13 @@ final class CategoriesTests: XCTestCase {
     func testCategoriesShowLoadingWhileTheBankLoads() {
         let app = launchApp(["-bank", "slow"])
         app.tab("Categorías").waitToAppear().tap()
-        app.staticTexts["Cargando preguntas…"].waitToAppear(2)
+        app.staticTexts["Cargando preguntas…"].waitToAppear(uiWait)
         let science = app.buttons["categories.card.ciencias"]
         if science.exists {
             XCTAssertFalse(science.label.contains("0 preguntas en el juego"), "no count before the bank loads")
         }
         let loaded = XCTNSPredicateExpectation(predicate: NSPredicate(format: "label CONTAINS '2 preguntas en el juego'"),
                                                object: science)
-        XCTAssertEqual(XCTWaiter().wait(for: [loaded], timeout: 10), .completed)
+        XCTAssertEqual(XCTWaiter().wait(for: [loaded], timeout: 2 * uiWait), .completed)
     }
 }

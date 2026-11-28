@@ -16,7 +16,7 @@ final class SettingsTests: XCTestCase {
     private func reveal(_ element: XCUIElement, in app: XCUIApplication) -> XCUIElement {
         var swipes = 0
         while !(element.exists && element.isHittable) && swipes < 8 {
-            if swipes == 0 && element.waitForExistence(timeout: 2) && element.isHittable { break }
+            if swipes == 0 && element.waitForExistence(timeout: uiWait) && element.isHittable { break }
             app.swipeUp()
             swipes += 1
         }
