@@ -10,7 +10,7 @@ Textos para App Store Connect, en español (España). Los límites de caracteres
 | Categoría secundaria | Juegos › Casual | — |
 | URL de soporte | https://contrarreloj-quiz.com/contacto | — |
 | URL de marketing | https://contrarreloj-quiz.com | — |
-| URL de la política de privacidad | **Pendiente**: la página /cookies de la web aún no cubre la app (ver abajo) | — |
+| URL de la política de privacidad | https://contrarreloj-quiz.com/cookies | — |
 | Copyright | 2026 Gonzalo Moreno Minguito | — |
 | Precio | Gratis, sin compras dentro de la app | — |
 
@@ -45,9 +45,9 @@ El modo competitivo es para mayores de 14 años: tu nombre, tu foto y tu puntuac
 
 ## Palabras clave (100)
 
-`trivial,quiz,cultura general,test,preguntas y respuestas,historia,ciencias,música,cine,deportes`
+`trivia,quiz,cultura general,test,preguntas y respuestas,historia,ciencias,música,cine,deportes`
 
-(95 caracteres; Apple ya indexa el nombre y el subtítulo, por eso no se repiten.)
+(94 caracteres; Apple ya indexa el nombre y el subtítulo, por eso no se repiten. No usar marcas de terceros, como «Trivial».)
 
 ## Novedades de la versión 1.0
 
@@ -69,11 +69,13 @@ La calificación final la calcula Apple. El modo competitivo pide 14 años o má
 
 ## Capturas
 
-- iPhone 6,9" (simulador iPhone 17 Pro Max) e iPad 13" (simulador iPad Pro 13 M5), modo claro y oscuro: inicio, partida, fallo con la respuesta revelada, informe, ranking y categorías.
-- `scripts/screenshots.sh` las genera (Tarea 23).
+- `scripts/screenshots.sh --store` las genera en `build/app-store-screenshots`: iPhone 6,9" (1320 × 2868, simulador iPhone 17 Pro Max) e iPad 13" (2064 × 2752, simulador iPad Pro 13 M5), en modo claro.
+- Orden: inicio, partida, fallo con la respuesta revelada, informe, ranking y categorías.
+- Preguntas reales del banco; los nombres del ranking son inventados.
 
 ## Pendiente antes de enviar
 
-1. Pagar el Apple Developer Program y crear la app en App Store Connect con el bundle ID `com.contrarrelojquiz.app`.
-2. Una URL de política de privacidad que cubra la app. Lo natural es ampliar `/cookies` de la web con el texto de `App/Content/Legal.swift` (cambio en la web).
-3. Rellenar «OAuth code flow configuration» del proveedor Apple en Firebase, para que el borrado de cuenta revoque el acceso de Apple.
+1. Alta en el Apple Developer Program (solicitada, pendiente de aprobación) y crear la app en App Store Connect con el bundle ID `com.contrarrelojquiz.app`.
+2. Rellenar «OAuth code flow configuration» del proveedor Apple en Firebase, para que el borrado de cuenta revoque el acceso de Apple.
+3. Comprobar desde fuera de la red de trabajo que cargan las URL de soporte y de privacidad.
+4. Declarar el estado de comerciante (Ley de Servicios Digitales de la UE).

@@ -28,7 +28,7 @@ final class RankingTests: XCTestCase {
         XCTAssertEqual(app.otherElements["ranking.row.u1"].waitToAppear().label, "Puesto 1: Ana, 140 puntos")
         XCTAssertEqual(app.otherElements["ranking.row.u2"].label, "Puesto 2: Luis, 98 puntos")
         XCTAssertEqual(app.otherElements["ranking.row.u3"].label, "Puesto 2: Marta, 98 puntos")
-        XCTAssertEqual(app.otherElements["ranking.row.me"].label, "Puesto 4: Yo (tú), 70 puntos")
+        XCTAssertEqual(app.otherElements["ranking.row.me"].label, "Puesto 4: Nora (tú), 70 puntos")
         XCTAssertFalse(app.buttons["ranking.more.me"].exists)
     }
 

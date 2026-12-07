@@ -30,7 +30,7 @@ enum UITestBank {
                          createdAt: Date(timeIntervalSince1970: 1_800_000_000))
         }
         return [
-            "60_aleatorio": [entry("u1", "Ana", 140), entry("u2", "Luis", 98), entry("u3", "Marta", 98), entry("me", "Yo", 70)],
+            "60_aleatorio": [entry("u1", "Ana", 140), entry("u2", "Luis", 98), entry("u3", "Marta", 98), entry("me", "Nora", 70)],
             "120_aleatorio": [entry("u4", "Pedro", 210)],
         ]
     }

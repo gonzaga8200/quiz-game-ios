@@ -103,7 +103,7 @@ Results and the parity table with the web: [`docs/verification/parity.md`](docs/
 | `Tools/sync-questions.sh` | Refresh the bundled questions from the web repository |
 | `Tools/sync-category-copy.sh` | Regenerate the category page texts from the web |
 | `Tools/render-icon.sh` | Render the app icon (light, dark, tinted) from the in-app pocket watch |
-| `scripts/screenshots.sh [iphone\|ipad]` | Screenshots of every flow, light and dark, plus the largest text size (`docs/verification/screenshots`) |
+| `scripts/screenshots.sh [iphone\|ipad]` | Screenshots of every flow, light and dark, plus the largest text size (`docs/verification/screenshots`). With `--store`, the full-size App Store set (`build/app-store-screenshots`) |
 
 The scripts use Xcode through `DEVELOPER_DIR`, so `xcode-select` may keep pointing at the Command
 Line Tools.

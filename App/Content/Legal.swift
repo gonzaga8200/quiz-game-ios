@@ -9,7 +9,7 @@ enum Legal {
     static let owner = "Gonzalo Moreno Minguito (titular del proyecto, gonzaga8200 en GitHub)"
     static let domain = "contrarreloj-quiz.com"
     static let copyrightYear = 2026
-    static let lastUpdated = "27 de noviembre de 2026"
+    static let lastUpdated = "1 de diciembre de 2026"
     static var copyright: String { "© \(copyrightYear) \(holder)" }
 }
 

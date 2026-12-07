@@ -88,6 +88,59 @@ final class ScreenshotTour: XCTestCase {
         shot("14-sign-in")
     }
 
+    /// The App Store listing, in the order it is shown there. Real bundled questions, no test
+    /// accounts and no placeholder data. Run with `scripts/screenshots.sh --store`.
+    func testStoreShots() throws {
+        XCUIDevice.shared.orientation = .portrait
+        let answers = try correctAnswers()
+        let app = launchApp(["-seed", "7", "-feedbackMs", "2000", "-rankingFake", "seeded"])
+        app.buttons["home.playArcade"].waitToAppear()
+        shot("01-inicio")
+
+        app.buttons["home.playArcade"].tap()
+        let question = app.staticTexts["question.text"].waitToAppear()
+        shot("02-partida")
+
+        // Eight right answers and one miss, so the report has a score, a streak and an explanation.
+        // Then the clock runs out, as in a real game.
+        for turn in 0..<9 {
+            let previous = question.label
+            let right = try XCTUnwrap(answers[previous], "not in the bundled bank: \(previous)")
+            let buttons = (0..<4).map { app.buttons["answer.\($0)"] }
+            // The label reads «Respuesta A: …»: compare the whole option, not its ending.
+            let isRight = { (button: XCUIElement) in
+                right.contains(String(button.label.split(separator: ":", maxSplits: 1).last?.dropFirst() ?? ""))
+            }
+            let wanted = turn == 8 ? buttons.first { !isRight($0) } : buttons.first(where: isRight)
+            try XCTUnwrap(wanted, "no button for: \(previous)").tap()
+            if turn == 8 { shot("03-respuesta") }
+            let changed = XCTNSPredicateExpectation(predicate: NSPredicate(format: "label != %@", previous), object: question)
+            XCTAssertEqual(XCTWaiter().wait(for: [changed], timeout: uiWait), .completed)
+        }
+        app.descendants(matching: .any)["report.screen"].waitToAppear(90)
+        Thread.sleep(forTimeInterval: 4) // after the confetti
+        shot("04-informe")
+
+        let ranking = launchApp(["-rankingFake", "seeded"])
+        ranking.tab("Ranking").waitToAppear().tap()
+        ranking.otherElements["ranking.row.u1"].waitToAppear()
+        shot("05-ranking")
+
+        ranking.tab("Categorías").tap()
+        ranking.buttons["categories.card.ciencias"].waitToAppear()
+        shot("06-categorias")
+    }
+
+    /// Question text to its right option(s), from the bank bundled in the app.
+    private func correctAnswers() throws -> [String: Set<String>] {
+        struct Entry: Decodable { let text: String; let options: [String]; let correctIndex: Int }
+        let bank = URL(fileURLWithPath: #filePath)
+            .deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
+            .appending(path: "App/Resources/questions.json")
+        let entries = try JSONDecoder().decode([Entry].self, from: Data(contentsOf: bank))
+        return entries.reduce(into: [:]) { $0[$1.text, default: []].insert($1.options[$1.correctIndex]) }
+    }
+
     func testGameAtLargestText() throws {
         XCUIDevice.shared.orientation = .portrait
         let app = launchApp(["-seed", "7", "-feedbackMs", "4000",
