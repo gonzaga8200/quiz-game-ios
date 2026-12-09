@@ -9,7 +9,7 @@ enum Legal {
     static let owner = "Gonzalo Moreno Minguito (titular del proyecto, gonzaga8200 en GitHub)"
     static let domain = "contrarreloj-quiz.com"
     static let copyrightYear = 2026
-    static let lastUpdated = "1 de diciembre de 2026"
+    static let lastUpdated = "9 de diciembre de 2026"
     static var copyright: String { "© \(copyrightYear) \(holder)" }
 }
 
@@ -38,6 +38,14 @@ enum LegalTexts {
         LegalSection(heading: "Iniciar sesión con Apple o con Google", paragraphs: [
             "El modo competitivo requiere iniciar sesión con tu Apple ID o con tu cuenta de Google mediante Firebase Authentication. Es necesario para prestar el servicio que solicitas, por eso no depende de que aceptes la analítica.",
             "Recibimos tu nombre, tu correo electrónico, un identificador de usuario y, con Google, tu foto de perfil. Con Apple puedes ocultar tu correo, y Apple solo nos da tu nombre la primera vez que entras. Firebase Authentication guarda estos datos para gestionar tu cuenta. Solo el nombre, la foto y las puntuaciones se publican en el ranking: el correo no se muestra ni se usa para nada más. No recibimos tu contraseña.",
+        ]),
+        LegalSection(heading: "Datos de tu cuenta de Google", paragraphs: [
+            "Esto es lo que hace Contrarreloj con los datos que recibe de Google cuando entras con tu cuenta, en la app o en la web.",
+            "A qué accedemos: a tu nombre, tu correo electrónico, tu foto de perfil y un identificador de usuario. No pedimos acceso a tu Gmail, tu Drive, tus contactos, tu calendario ni a ningún otro dato de tu cuenta.",
+            "Para qué los usamos: para identificarte, mantener tu sesión y mostrar tu nombre y tu foto junto a tus puntuaciones en el ranking.",
+            "Dónde se guardan: los datos de la cuenta, en Firebase Authentication. El nombre, la foto y el identificador que acompañan a tus puntuaciones, en Firestore, en la región europea. El correo no se guarda en el ranking.",
+            "Con quién se comparten: no los vendemos, no los cedemos a terceros y no los usamos para publicidad. Google los aloja como proveedor de Firebase, y tu nombre y tu foto se ven públicamente en el ranking.",
+            "Cómo borrarlos: los conservamos mientras mantengas tu cuenta. Para eliminarlos, usa Ajustes › Eliminar cuenta. También puedes retirar el acceso de Contrarreloj desde las conexiones de tu cuenta de Google: https://myaccount.google.com/connections",
         ]),
         LegalSection(heading: "Datos que se publican en el ranking", paragraphs: [
             "Si juegas en modo competitivo guardamos tu identificador, tu nombre, tu foto de perfil (si tu cuenta tiene) y tus resultados (puntos, aciertos, fallos, preguntas pasadas, tiempo, dificultad y categoría). Tu nombre, tu foto y tu puntuación son visibles públicamente en el ranking, también en la web. El modo arcade no guarda nada de esto.",
